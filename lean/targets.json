@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232846-19C9-NikiforovConjecture42GraphEigenvalueSumAsymptoticGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $n\\ge k\\ge 1$, let $\\tau_k(n)$ be the maximum of $\\sum_{i=1}^{k}\\lambda_i(G)$ over all simple graphs $G$ on $n$ vertices, where $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ are the real adjacency eigenvalues. Prove that for every fixed integer $k\\ge 2$, the limit $\\tau_k=\\lim_{n\\to\\infty}\\tau_k(n)/n$ exists and there is an $\\varepsilon_k>0$ such that $\\tau_k<\\frac{1+\\sqrt{k}-\\varepsilon_k}{2}$.",
+          "title": "Nikiforov’s Conjecture 4.2 on asymptotic gaps for sums of the largest graph eigenvalues",
+          "value": "For each fixed $k\\ge 2$, the conjecture separates the normalized graph maximum from the general upper bound $(1+\\sqrt{k})/2$ by a positive amount that persists as the number of vertices grows."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge k\\ge 1$，令 $\\tau_k(n)$ 为所有 $n$ 个顶点的简单图 $G$ 的 $\\sum_{i=1}^{k}\\lambda_i(G)$ 的最大值，其中 $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ 是实邻接矩阵的特征值。证明对每个固定整数 $k\\ge 2$，极限 $\\tau_k=\\lim_{n\\to\\infty}\\tau_k(n)/n$ 存在，且存在 $\\varepsilon_k>0$，使得 $\\tau_k<\\frac{1+\\sqrt{k}-\\varepsilon_k}{2}$。",
+          "title": "Nikiforov 猜想 4.2（图的前若干大邻接特征值之和的渐近缺口）",
+          "value": "对每个固定的 $k\\ge 2$，该猜想要求图上归一化最大值与通用上界 $(1+\\sqrt{k})/2$ 保持正缺口，且该缺口在顶点数趋于无穷时仍然存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "Conjecture 4.2, §4, p. 15, together with the definition of τₖ(n) and the preceding fixed-k limit statement. Section 2, p. 3, orders the adjacency eigenvalues.",
+        "path": "README.md",
+        "prior_credit": "Nikiforov posed the conjecture and cited Mohar’s general upper bound in (11). Sivashankar, Tang, and Wakhare proved a finite-order bound for the same algebraically ordered adjacency-eigenvalue sum in Proposition 6.1, using the projection constant bound in Theorem 4.1. Their bound yields the strict limiting deficit for every fixed k ≥ 2.",
+        "revision": "4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
+        "sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b"
+      },
+      "state": "preparing",
+      "target_digest": "11774f063506e46c6928bd02dbcc152ea2d0cc82bd3da5e10a30fe82d35aa8ad"
+    }
+  }
 }

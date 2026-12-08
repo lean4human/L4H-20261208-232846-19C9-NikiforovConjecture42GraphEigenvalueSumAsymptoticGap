@@ -24,6 +24,30 @@
           "value": "对每个固定的 $k\\ge 2$，该猜想要求图上归一化最大值与通用上界 $(1+\\sqrt{k})/2$ 保持正缺口，且该缺口在顶点数趋于无穷时仍然存在。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k=2 and square k. The n<k terms form a finite prefix, so the choice to sum all available eigenvalues there leaves the limit unchanged.",
+        "correspondence": {
+          "conclusion": "The normalized maximum converges to a real limit and lies strictly below the stated bound with a positive deficit depending on k.",
+          "correspondence": "Relabeling preserves the spectrum. The ordered eigenvalue list, attained finite maximum, real normalization and full sequence limit agree with the original definitions.",
+          "definitions": "Section 2, printed p. 3, orders adjacency eigenvalues by their algebraic values. Section 4, printed p. 15, defines the maximum of their first k values over graphs of order n.",
+          "hypotheses": "Use simple undirected loopless graphs, every fixed natural k ≥ 2 and orders eventually at least k.",
+          "reviewer": "site-review-_ehoDeXKO_82Vbm2QnBoaT4mW_tFTp77WylG9ve_zUE",
+          "scope": "The formal target covers all indices of Conjecture 4.2. Problem 4.1 asks for exact finite-order maxima. Conjecture 4.7 concerns adjacency singular-value sums at infinitely many indices.",
+          "source_statement": "arXiv:1502.00359v1, §4, printed p. 15, Conjecture 4.2 together with the normalization and fixed-k limit immediately preceding it."
+        },
+        "dependencies": "Mathlib simple graph adjacency matrices, the Hermitian spectrum, nonempty finite maxima, and real limits and square roots.",
+        "domains": "Natural k and n, simple graphs on Fin n, real adjacency matrices and real eigenvalue sums and limits.",
+        "evidence": {
+          "audit_sha256": "1f54c87d506e73a9afa5ce7cf5faf21bb9af2f4c00a36f57b077cbb8fc6dc594",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f5677088f719e66548ad4f4d2628967ff9a868635d4e3fbbbfad9d27b03b365"
+        },
+        "nonvacuity": "There is an edgeless graph at every order, and n≥k holds eventually for each fixed k.",
+        "preparer": "site-publication-4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
+        "reviewer": "site-review-_ehoDeXKO_82Vbm2QnBoaT4mW_tFTp77WylG9ve_zUE",
+        "source_sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b",
+        "target_digest": "11774f063506e46c6928bd02dbcc152ea2d0cc82bd3da5e10a30fe82d35aa8ad"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
         "sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11774f063506e46c6928bd02dbcc152ea2d0cc82bd3da5e10a30fe82d35aa8ad"
     }
   }

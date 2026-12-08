@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=k all n eigenvalues are summed. At n<k all available eigenvalues are summed and the result affects only a finite prefix at fixed k.",
+      "clause": "ordered-adjacency-eigenvalue-sum",
+      "conclusion": "The sum is the first k real adjacency eigenvalues, with their signs preserved.",
+      "definitions": "A simple graph has a real symmetric zero-one adjacency matrix with zero diagonal. Mathlib lists its Hermitian eigenvalues in decreasing algebraic order with their multiplicities.",
+      "dependencies": "Matrix.IsHermitian.eigenvalues₀_antitone, Matrix.IsHermitian.roots_charpoly_eq_eigenvalues and SimpleGraph.isSymm_adjMatrix.",
+      "hypotheses": "The source uses n at least k. The Lean filter selects the zero-based spectral positions strictly below k.",
+      "nonvacuity": "For the two-vertex complete graph the two terms are 1 and −1, so the sum is zero.",
+      "quantifiers": "For each pair of orders n and k, the sum is evaluated for each simple graph on n vertices.",
+      "scope_and_credit": "Nikiforov defines this ordering in §2, p. 3, and uses its first k terms in §4, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 also has an edgeless graph, so the maximum is defined at n=0.",
+      "clause": "finite-graph-maximum",
+      "conclusion": "Finset.sup' is an attained maximum of the matching eigenvalue sums.",
+      "definitions": "Permutation conjugation preserves the eigenvalue multiset, so the labeled representative domain gives the same maximum.",
+      "dependencies": "SimpleGraph, Finset.univ and Finset.exists_mem_eq_sup'.",
+      "hypotheses": "SimpleGraph supplies symmetric and irreflexive adjacency.",
+      "nonvacuity": "The edgeless graph belongs to the domain at every n.",
+      "quantifiers": "For each n and k the maximum ranges over all graphs on Fin n.",
+      "scope_and_credit": "This is the maximum τₖ(n) introduced at the beginning of §4, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold includes k=2 and every square index at least four. The n<k terms form a finite prefix.",
+      "clause": "fixed-index-strict-limit-gap",
+      "conclusion": "The bound is strictly below (1 + √k − ε)/2 and ε is inside the parentheses as in the original.",
+      "definitions": "The real sequence is τₖ(n)/n. Tendsto atTop to the real neighborhood filter states convergence along the full sequence.",
+      "dependencies": "Filter.Tendsto, Filter.atTop, nhds, real division and Real.sqrt.",
+      "hypotheses": "The index k remains fixed as n grows. The real division by zero in the extra n=0 term has no effect on the limit.",
+      "nonvacuity": "Every natural k ≥ 2 is quantified and there are arbitrarily large n ≥ k.",
+      "quantifiers": "Each natural k ≥ 2 has its own real limit L and its own positive real ε.",
+      "scope_and_credit": "Nikiforov states the fixed-k convergence just before Conjecture 4.2 on p. 15. Sivashankar, Tang and Wakhare derive the matching gap from Proposition 6.1 and Theorem 4.1 of arXiv:2608.02429v1. Half the positive difference between √k and their bound parameter gives the strict inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f5677088f719e66548ad4f4d2628967ff9a868635d4e3fbbbfad9d27b03b365",
+  "repository": "lean4human/L4H-20261208-232846-19C9-NikiforovConjecture42GraphEigenvalueSumAsymptoticGap",
+  "reviewer_operation": "site-review-_ehoDeXKO_82Vbm2QnBoaT4mW_tFTp77WylG9ve_zUE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Nikiforov defines algebraically ordered adjacency eigenvalues on p. 3 and their extremal prefix sum and its fixed-index limit on p. 15. The frozen target gives the same prefix sum using the antitone Hermitian eigenvalue list and takes its attained maximum over labeled simple graphs. It extends only finitely many small orders at fixed k, then asserts the full real limit and the original strict inequality with an index-dependent positive deficit. The original author and later written proof have separate attributions.",
+  "source_digest": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b",
+  "target_id": "proposition"
+}

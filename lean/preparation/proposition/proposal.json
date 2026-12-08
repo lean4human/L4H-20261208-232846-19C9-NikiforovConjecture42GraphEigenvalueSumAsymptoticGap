@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the maximum of $\\sum_{i=1}^{k}\\lambda_i(G)$ over all simple graphs $G$ on $n$ vertices, where $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ are the real adjacency eigenvalues",
+      "id": "ordered-adjacency-eigenvalue-sum",
+      "lean_fragment": "exact ∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < k),\n    hA.eigenvalues₀ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum of $\\sum_{i=1}^{k}\\lambda_i(G)$ over all simple graphs $G$ on $n$ vertices",
+      "id": "finite-graph-maximum",
+      "lean_fragment": "Finset.sup' Finset.univ Finset.univ_nonempty\n    (fun G : SimpleGraph (Fin n) => nikiforovGraphTopEigenvalueSum k G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every fixed integer $k\\ge 2$, the limit $\\tau_k=\\lim_{n\\to\\infty}\\tau_k(n)/n$ exists and there is an $\\varepsilon_k>0$ such that $\\tau_k<\\frac{1+\\sqrt{k}-\\varepsilon_k}{2}$",
+      "id": "fixed-index-strict-limit-gap",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → ∃ (L ε : ℝ),\n    Tendsto (fun n : ℕ => nikiforovTau k n / (n : ℝ)) atTop (𝓝 L) ∧\n    0 < ε ∧ L < (1 + Real.sqrt (k : ℝ) - ε) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target maximizes the sum of the first k algebraically ordered adjacency eigenvalues over finite simple graphs of each order and formalizes the entire normalized limit and its strict gap.",
+      "credit": "Vladimir Nikiforov posed Conjecture 4.2 in Extrema of graph eigenvalues, arXiv:1502.00359v1, 2 February 2015. Varun Sivashankar, Quanyu Tang and Tanay Wakhare give the finite-order sum bound in Proposition 6.1 of arXiv:2608.02429v1, using the projection bound due to Beata Deręgowska and Barbara Lewandowska.",
+      "motivation": "Mohar’s general upper bound allows the ratio of the maximum to graph order to approach (1 + √k)/2. Conjecture 4.2 asks for a positive deficit at every fixed k ≥ 2.",
+      "statement": "For integers $n\\ge k\\ge 1$, let $\\tau_k(n)$ be the maximum of $\\sum_{i=1}^{k}\\lambda_i(G)$ over all simple graphs $G$ on $n$ vertices, where $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ are the real adjacency eigenvalues. Prove that for every fixed integer $k\\ge 2$, the limit $\\tau_k=\\lim_{n\\to\\infty}\\tau_k(n)/n$ exists and there is an $\\varepsilon_k>0$ such that $\\tau_k<\\frac{1+\\sqrt{k}-\\varepsilon_k}{2}$.",
+      "title": "Nikiforov’s Conjecture 4.2 on asymptotic gaps for sums of the largest graph eigenvalues"
+    },
+    "zh": {
+      "contribution": "Lean 对每个阶数的所有有限简单图取前 k 大代数序邻接特征值和的最大值，并陈述归一化序列的极限及严格缺口。",
+      "credit": "Vladimir Nikiforov 在 2015 年 2 月 2 日发布的《Extrema of graph eigenvalues》arXiv:1502.00359v1 中提出猜想 4.2。Varun Sivashankar、Quanyu Tang 和 Tanay Wakhare 在 arXiv:2608.02429v1 的命题 6.1 中使用 Beata Deręgowska 与 Barbara Lewandowska 的投影上界给出有限阶特征值和界。",
+      "motivation": "Mohar 的通用上界容许归一化最大值趋近 (1 + √k)/2。猜想 4.2 要求每个固定的 k ≥ 2 都有正缺口。",
+      "statement": "对整数 $n\\ge k\\ge 1$，令 $\\tau_k(n)$ 为所有 $n$ 个顶点的简单图 $G$ 的 $\\sum_{i=1}^{k}\\lambda_i(G)$ 的最大值，其中 $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ 是实邻接矩阵的特征值。证明对每个固定整数 $k\\ge 2$，极限 $\\tau_k=\\lim_{n\\to\\infty}\\tau_k(n)/n$ 存在，且存在 $\\varepsilon_k>0$，使得 $\\tau_k<\\frac{1+\\sqrt{k}-\\varepsilon_k}{2}$。",
+      "title": "Nikiforov 猜想 4.2（图的前若干大邻接特征值之和的渐近缺口）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232846-19C9-NikiforovConjecture42GraphEigenvalueSumAsymptoticGap",
+  "review_scope": {
+    "boundary_cases": "The target includes k=2 and square k. The n<k terms form a finite prefix, so the choice to sum all available eigenvalues there leaves the limit unchanged.",
+    "correspondence": {
+      "conclusion": "The normalized maximum converges to a real limit and lies strictly below the stated bound with a positive deficit depending on k.",
+      "correspondence": "Relabeling preserves the spectrum. The ordered eigenvalue list, attained finite maximum, real normalization and full sequence limit agree with the original definitions.",
+      "definitions": "Section 2, printed p. 3, orders adjacency eigenvalues by their algebraic values. Section 4, printed p. 15, defines the maximum of their first k values over graphs of order n.",
+      "hypotheses": "Use simple undirected loopless graphs, every fixed natural k ≥ 2 and orders eventually at least k.",
+      "reviewer": "site-review-_ehoDeXKO_82Vbm2QnBoaT4mW_tFTp77WylG9ve_zUE",
+      "scope": "The formal target covers all indices of Conjecture 4.2. Problem 4.1 asks for exact finite-order maxima. Conjecture 4.7 concerns adjacency singular-value sums at infinitely many indices.",
+      "source_statement": "arXiv:1502.00359v1, §4, printed p. 15, Conjecture 4.2 together with the normalization and fixed-k limit immediately preceding it."
+    },
+    "dependencies": "Mathlib simple graph adjacency matrices, the Hermitian spectrum, nonempty finite maxima, and real limits and square roots.",
+    "domains": "Natural k and n, simple graphs on Fin n, real adjacency matrices and real eigenvalue sums and limits.",
+    "nonvacuity": "There is an edgeless graph at every order, and n≥k holds eventually for each fixed k.",
+    "preparer": "site-publication-4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
+    "reviewer": "site-review-_ehoDeXKO_82Vbm2QnBoaT4mW_tFTp77WylG9ve_zUE",
+    "source_sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b",
+    "target_digest": "11774f063506e46c6928bd02dbcc152ea2d0cc82bd3da5e10a30fe82d35aa8ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "Conjecture 4.2, §4, p. 15, together with the definition of τₖ(n) and the preceding fixed-k limit statement. Section 2, p. 3, orders the adjacency eigenvalues.",
+    "path": "README.md",
+    "prior_credit": "Nikiforov posed the conjecture and cited Mohar’s general upper bound in (11). Sivashankar, Tang, and Wakhare proved a finite-order bound for the same algebraically ordered adjacency-eigenvalue sum in Proposition 6.1, using the projection constant bound in Theorem 4.1. Their bound yields the strict limiting deficit for every fixed k ≥ 2.",
+    "revision": "4c16ac5f830e467e7758f2e1f18dc247f091ccdd",
+    "sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b"
+  },
+  "source_digest": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b",
+  "sources": {
+    "README.md": {
+      "sha256": "566d3c36b824b47143cd32ada06e65f52b7c0459737300963b0e3b69e2821e9b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The sum of the first `k` adjacency eigenvalues in decreasing algebraic order.\nFor `n < k`, the sum uses all `n` eigenvalues. -/\nnoncomputable def nikiforovGraphTopEigenvalueSum (k : ℕ) {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℝ := by\n  letI : DecidableRel G.Adj := Classical.decRel _\n  let hA : (G.adjMatrix ℝ).IsHermitian :=\n    Matrix.isHermitian_iff_isSymm.mpr (G.isSymm_adjMatrix (α := ℝ))\n  exact ∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < k),\n    hA.eigenvalues₀ i\n\n/-- The maximum over all simple graphs of order `n`. -/\nnoncomputable def nikiforovTau (k n : ℕ) : ℝ :=\n  Finset.sup' Finset.univ Finset.univ_nonempty\n    (fun G : SimpleGraph (Fin n) => nikiforovGraphTopEigenvalueSum k G)\n\n/-- Nikiforov's Conjecture 4.2 in `Extrema of graph eigenvalues`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∃ (L ε : ℝ),\n    Tendsto (fun n : ℕ => nikiforovTau k n / (n : ℝ)) atTop (𝓝 L) ∧\n    0 < ε ∧ L < (1 + Real.sqrt (k : ℝ) - ε) / 2\n",
+    "state": "preparing",
+    "target_digest": "11774f063506e46c6928bd02dbcc152ea2d0cc82bd3da5e10a30fe82d35aa8ad"
+  },
+  "target_id": "proposition"
+}
